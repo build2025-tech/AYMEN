@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aymen Academy - منصة تعلم البرمجة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --primary-green: #22c55e;
+            --google-blue: #4285F4;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Tajawal', sans-serif; }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0; z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo { font-size: 1.5rem; font-weight: 700; color: var(--primary-green); text-decoration: none; }
+
+        .nav-links { display: flex; list-style: none; gap: 2rem; }
+        .nav-links a { color: var(--text-main); text-decoration: none; cursor: pointer; transition: 0.3s; }
+        .nav-links a:hover { color: var(--primary-green); }
+
+        .btn {
+            background-color: var(--primary-green);
+            color: white; padding: 0.8rem 2rem;
+            border: none; border-radius: 8px;
+            cursor: pointer; font-weight: bold;
+            transition: 0.3s; text-decoration: none;
+            display: inline-block;
+        }
+
+        /* Video Container for Lessons */
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 12px;
+            background: #000;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            border: none;
+        }
+
+        /* Sections */
+        .page-section { display: none; padding: 4rem 5%; min-height: 90vh; }
+        .page-section.active { display: block; animation: fadeIn 0.5s ease; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Home Hero */
+        .hero { text-align: center; max-width: 900px; margin: 0 auto; padding: 4rem 0; }
+
+        /* Courses Grid */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem; margin-top: 3rem;
+        }
+
+        .course-card {
+            background-color: var(--bg-card);
+            border-radius: 15px; padding: 2.5rem;
+            border: 1px solid var(--border-color);
+            transition: 0.3s; text-align: center;
+        }
+
+        .course-card:hover { border-color: var(--primary-green); transform: translateY(-5px); }
+        .course-card i { font-size: 3.5rem; margin-bottom: 1.5rem; }
+
+        /* Lesson Layout */
+        .lesson-container { display: grid; grid-template-columns: 320px 1fr; gap: 2rem; }
+
+        .sidebar { background-color: var(--bg-card); padding: 1.5rem; border-radius: 12px; height: fit-content; }
+        .sidebar ul { list-style: none; margin-top: 1rem; }
+        .sidebar li { padding: 12px; cursor: pointer; border-radius: 8px; margin-bottom: 8px; transition: 0.2s; background: rgba(255,255,255,0.03); }
+        .sidebar li:hover, .sidebar li.active-lesson { background: var(--primary-green); color: white; }
+
+        .lesson-content { background-color: var(--bg-card); padding: 2rem; border-radius: 12px; }
+
+        .code-block {
+            background-color: #000; color: #d1d5db;
+            padding: 1.5rem; border-radius: 8px;
+            direction: ltr; text-align: left;
+            font-family: 'Courier New', monospace; margin: 1.5rem 0;
+            border-right: 4px solid var(--primary-green);
+        }
+
+        .google-resource-box {
+            background: rgba(66, 133, 244, 0.05);
+            border: 1px solid var(--google-blue);
+            padding: 1.5rem; border-radius: 10px; margin-top: 2rem;
+        }
+
+        @media (max-width: 992px) {
+            .lesson-container { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo" onclick="showPage('home')"><i class="fas fa-terminal"></i> Aymen Academy </a>
+        <ul class="nav-links">
+            <li><a onclick="showPage('home')">الرئيسية</a></li>
+            <li><a onclick="showPage('courses')">جميع الدورات</a></li>
+        </ul>
+        <button class="btn" onclick="showPage('courses')">ابدأ رحلتك</button>
+    </nav>
+
+    <!-- Home Page -->
+    <section id="home" class="page-section active">
+        <div class="hero">
+            <h1 style="font-size: 3.5rem;">تعلم البرمجة <span style="color: var(--primary-green);">بالعربية</span> 🚀</h1>
+            <p style="color: var(--text-muted); font-size: 1.3rem; margin: 1.5rem 0 3rem;">
+                انضم لأكثر من 10,000 طالب يتعلمون لغات العصر بأحدث المناهج التعليمية والمصادر العالمية.
+            </p>
+            
+            <div class="courses-grid">
+                <div class="course-card">
+                    <i class="fab fa-python" style="color: #3776ab;"></i>
+                    <h3>بايثون</h3>
+                    <p>من الصفر إلى الذكاء الاصطناعي.</p>
+                    <button class="btn" style="margin-top: 1.5rem;" onclick="openLesson('Python')">ابدأ الآن</button>
+                </div>
+                <div class="course-card">
+                    <i class="fab fa-js" style="color: #f7df1e;"></i>
+                    <h3>جافا سكريبت</h3>
+                    <p>بناء تطبيقات ويب متكاملة.</p>
+                    <button class="btn" style="margin-top: 1.5rem;" onclick="openLesson('JS')">ابدأ الآن</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Page -->
+    <section id="courses" class="page-section">
+        <h2 style="text-align: center; margin-bottom: 3rem;">المسارات التعليمية المتاحة</h2>
+        <div class="courses-grid">
+            <div class="course-card">
+                <i class="fab fa-python" style="color: var(--primary-green);"></i>
+                <h3>دورة Python الكاملة</h3>
+                <p>شروحات مرئية مع أمثلة كود تطبيقية ومصادر غوغل.</p>
+                <button class="btn" style="margin-top: 15px;" onclick="openLesson('Python')">دخول الدورة</button>
+            </div>
+            <div class="course-card">
+                <i class="fab fa-js" style="color: #f7df1e;"></i>
+                <h3>دورة JavaScript</h3>
+                <p>تعلم البرمجة الوظيفية والكائنية في جافا سكريبت.</p>
+                <button class="btn" style="margin-top: 15px;" onclick="openLesson('JS')">دخول الدورة</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lesson Page -->
+    <section id="lesson" class="page-section">
+        <div class="lesson-container">
+            <aside class="sidebar">
+                <h3 id="side-title">قائمة الدروس</h3>
+                <ul id="lesson-list"></ul>
+            </aside>
+            <main class="lesson-content">
+                <!-- Lesson Video -->
+                <div class="video-wrapper">
+                    <iframe id="main-video" src="" allowfullscreen></iframe>
+                </div>
+
+                <h2 id="l-title">عنوان الدرس</h2>
+                <p id="l-desc" style="margin: 1.5rem 0;"></p>
+                
+                <div id="l-code"></div>
+
+                <!-- Google Resource -->
+                <div class="google-resource-box">
+                    <h4 style="color: var(--google-blue);"><i class="fab fa-google"></i> مراجع Google لهذا الدرس:</h4>
+                    <p id="google-text" style="font-size: 0.9rem; margin-bottom: 10px;"></p>
+                    <a id="google-link" href="#" target="_blank" class="btn" style="background: white; color: #444; font-size: 0.8rem;">انتقل للمرجع الرسمي</a>
+                </div>
+            </main>
+        </div>
+    </section>
+
+    <script>
+        const courseData = {
+            'Python': {
+                title: 'دورة Python',
+                googleRef: 'https://developers.google.com/edu/python',
+                googleInfo: 'دروس مقدمة من غوغل لتعلم بايثون بشكل أكاديمي مكثف.',
+                lessons: [
+                    { 
+                        t: 'مقدمة عن بايثون', 
+                        d: 'تعرف على لغة بايثون ولماذا هي اللغة الأفضل للمبتدئين في عام 2024.', 
+                        c: 'print("مرحباً بك في عالم البرمجة!")',
+                        v: 'https://www.youtube.com/embed/rfscVS0vtbw' 
+                    },
+                    { 
+                        t: 'المتغيرات (Variables)', 
+                        d: 'تعلم كيف تخزن البيانات في ذاكرة الكمبيوتر باستخدام بايثون.', 
+                        c: 'name = "Kodik"\nversion = 2.0\nprint(name, version)',
+                        v: 'https://www.youtube.com/embed/kqtD5dpn9C8' 
+                    }
+                ]
+            },
+            'JS': {
+                title: 'دورة JavaScript',
+                googleRef: 'https://web.dev/learn/javascript',
+                googleInfo: 'دليل مطوري Chrome لتعلم جافا سكريبت الحديثة.',
+                lessons: [
+                    { 
+                        t: 'أساسيات اللغة', 
+                        d: 'مقدمة في كتابة الأكواد التفاعلية للمتصفحات.', 
+                        c: 'console.log("Hello from JavaScript!");',
+                        v: 'https://www.youtube.com/embed/W6NZfCO5SIk'
+                    }
+                ]
+            }
+        };
+
+        function showPage(id) {
+            document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        function openLesson(courseKey) {
+            const course = courseData[courseKey];
+            document.getElementById('side-title').innerText = course.title;
+            const list = document.getElementById('lesson-list');
+            list.innerHTML = '';
+            
+            course.lessons.forEach((lesson, index) => {
+                const li = document.createElement('li');
+                li.innerText = lesson.t;
+                li.onclick = function() {
+                    document.querySelectorAll('#lesson-list li').forEach(el => el.classList.remove('active-lesson'));
+                    this.classList.add('active-lesson');
+                    
+                    document.getElementById('l-title').innerText = lesson.t;
+                    document.getElementById('l-desc').innerText = lesson.d;
+                    document.getElementById('main-video').src = lesson.v;
+                    document.getElementById('l-code').innerHTML = `
+                        <div class="code-block"><pre><code>${lesson.c}</code></pre></div>
+                    `;
+                    
+                    document.getElementById('google-text').innerText = course.googleInfo;
+                    document.getElementById('google-link').href = course.googleRef;
+                };
+                list.appendChild(li);
+            });
+            
+            list.firstChild.click();
+            showPage('lesson');
+        }
+    </script>
+</body>
+</html>
